@@ -17,5 +17,6 @@ def get_llm():
         model=GROQ_MODEL,
         temperature=0,
         max_retries=2,
-        timeout=60
+        timeout=60,
+        max_tokens = 8192
     )
