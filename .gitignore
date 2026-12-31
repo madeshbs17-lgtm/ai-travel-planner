@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data/*.db
+data/travel_plan.json

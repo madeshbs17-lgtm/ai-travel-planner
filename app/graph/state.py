@@ -1,33 +1,31 @@
 
 import operator
-from typing import TypedDict, Annotated, NotRequired
+
+from typing import TypedDict, Annotated
 
 
-class TravelState(TypedDict):
+class TravelState(TypedDict, total=False):
 
-    # Trip information
-    trip_id: NotRequired[str]
+    trip_id: str
     trip_request: dict
-    trip_info: NotRequired[dict]
+    trip_info: dict
 
-    # Specialized agent outputs
-    transport_data: NotRequired[dict]
-    weather_data: NotRequired[list[dict]]
-    hotel_data: NotRequired[list[dict]]
-    food_data: NotRequired[list[dict]]
-    attractions: NotRequired[list[dict]]
-    events: NotRequired[list[dict]]
-    safety_alerts: NotRequired[list[dict]]
+    transport_data: dict
+    weather_data: list[dict]
 
-    # Final planning outputs
-    budget_breakdown: NotRequired[dict]
-    itinerary: NotRequired[dict]
-    final_response: NotRequired[dict]
+    hotel_data: list[dict]
+    food_data: list[dict]
+    attractions: list[dict]
 
-    # Workflow control
-    status: NotRequired[str]
-    is_valid: NotRequired[bool]
-    replan_count: NotRequired[int]
+    events: list[dict]
+    safety_alerts: list[dict]
 
-    # Shared error tracking
+    budget_breakdown: dict
+    itinerary: dict
+    final_response: dict
+
+    status: str
+    is_valid: bool
+    replan_count: int
+
     errors: Annotated[list[str], operator.add]

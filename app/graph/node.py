@@ -42,3 +42,60 @@ def validate_trip_node(state: TravelState) -> dict:
             "status": "failed",
             "errors": [str(error)]
         }
+
+
+def final_response_node(state: dict) -> dict:
+
+    request = state.get("trip_request", {})
+
+    errors = state.get("errors", [])
+
+    transport = state.get("transport_data", {})
+    budget = state.get("budget_breakdown", {})
+    itinerary = state.get("itinerary", {})
+
+    if not state.get("is_valid", False):
+
+        status = "failed"
+
+    elif not transport:
+
+        status = "failed"
+
+    elif errors or not budget or not itinerary:
+
+        status = "partial"
+
+    else:
+
+        status = "completed"
+
+    response = {
+        "trip_id": state.get("trip_id"),
+        "origin": request.get("origin"),
+        "destination": request.get("destination"),
+        "transport": transport,
+        "weather": state.get("weather_data", []),
+        "hotels": state.get("hotel_data", []),
+        "restaurants": state.get("food_data", []),
+        "attractions": state.get("attractions", []),
+        "events": state.get("events", []),
+        "safety_alerts": state.get(
+            "safety_alerts", []
+        ),
+        "budget": budget,
+        "itinerary": itinerary,
+        "errors": errors,
+        "status": status,
+        "disclaimers": [
+            "Travel expenses are estimates.",
+            "Hotel and ticket availability are not verified.",
+            "Weather forecasts may change.",
+            "Absence of safety alerts does not guarantee safety."
+        ]
+    }
+
+    return {
+        "final_response": response,
+        "status": status
+    }
