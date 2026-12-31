@@ -1,4 +1,3 @@
-
 from langchain_groq import ChatGroq
 
 from app.config.settings import (
@@ -16,6 +15,7 @@ def get_llm():
         api_key=GROQ_API_KEY,
         model=GROQ_MODEL,
         temperature=0,
+        max_tokens=8192,
         max_retries=2,
-        timeout=60,
+        timeout=60
     )
