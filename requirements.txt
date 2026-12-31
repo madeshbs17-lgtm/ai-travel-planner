@@ -11,3 +11,4 @@ requests
 pytest
 httpx
 langgraph-checkpoint-sqlite
+tavily-python

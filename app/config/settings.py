@@ -13,3 +13,5 @@ GEOAPIFY_BASE_URL = "https://api.geoapify.com"
 REQUEST_TIMEOUT = 30
 
 OPEN_METEO_BASE_URL = "https://api.open-meteo.com/v1"
+
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")

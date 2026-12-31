@@ -2,6 +2,7 @@
 from app.tools.maps import MapsTool
 from app.tools.road_trip import RoadTripPlanner
 from app.tools.transport_cost import TransportCostCalculator
+from app.tools.transport_estimator import TransportEstimator
 
 
 class TransportService:
@@ -11,6 +12,35 @@ class TransportService:
         self.maps = MapsTool()
         self.calculator = TransportCostCalculator()
         self.road_trip = RoadTripPlanner()
+        self.estimator = TransportEstimator()
+
+    
+    def plan_transport(
+        self,
+        origin: str,
+        destination: str,
+        mode: str,
+        travellers: int,
+        round_trip: bool = True
+    ) -> dict:
+
+        if mode == "car":
+
+            return self.plan_car_trip(
+                origin=origin,
+                destination=destination,
+                travellers=travellers,
+                round_trip=round_trip
+            )
+
+        return self.estimator.estimate(
+            origin=origin,
+            destination=destination,
+            mode=mode,
+            travellers=travellers,
+            round_trip=round_trip
+        )
+
 
     def plan_car_trip(
         self,
