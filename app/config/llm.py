@@ -18,5 +18,4 @@ def get_llm():
         temperature=0,
         max_retries=2,
         timeout=60,
-        max_tokens = 8192
     )
