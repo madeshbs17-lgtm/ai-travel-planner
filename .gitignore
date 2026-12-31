@@ -24,3 +24,11 @@ data/travel_plan.json
 
 # IDE settings
 .vscode/
+
+
+# Root virtual environment files
+/Lib/
+/Scripts/
+/Include/
+/pyvenv.cfg
+/share/
